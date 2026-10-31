@@ -24,7 +24,7 @@ typedef struct
 {
     int index;
     char name[NAME_LEN];
-    char gltf[CREATION_LEN];
+    char car; 
     char start; // when all players set start to 1 the game will be started
     char game_mode;
 } creation_payload;
