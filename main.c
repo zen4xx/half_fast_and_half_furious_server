@@ -18,6 +18,10 @@ typedef struct
     int index;
     char name[NAME_LEN];
     char mat[64]; // glm::mat4
+    char lrwm[64]; // glm::mat4
+    char lfwm[64]; // glm::mat4
+    char rrwm[64]; // glm::mat4
+    char rfwm[64]; // glm::mat4
     float hpos[3]; // glm::vec3
 } payload;
 typedef struct
@@ -164,6 +168,10 @@ int main()
             memcpy(players[p.index].hpos, hpos, 12); // 12 is sizeof(glm::vec3)
         }
         memcpy(players[p.index].mat, p.mat, sizeof(p.mat));
+        memcpy(players[p.index].lrwm, p.lrwm, sizeof(p.lrwm));
+        memcpy(players[p.index].lfwm, p.lfwm, sizeof(p.lfwm));
+        memcpy(players[p.index].rrwm, p.rrwm, sizeof(p.rrwm));
+        memcpy(players[p.index].rfwm, p.rfwm, sizeof(p.rfwm));
 
         sendto(sockfd, (void*)players, sizeof(payload) * current_index,  
             MSG_CONFIRM, (const struct sockaddr *) &cliaddr, 
